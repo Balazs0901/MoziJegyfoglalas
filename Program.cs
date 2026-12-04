@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace MoziJegyfoglalas
@@ -67,7 +68,18 @@ namespace MoziJegyfoglalas
         // 1. FELADAT – 15 pont
         private static void HelyekKiirasa()
         {
-            Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            //Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            for (int i = 0; i < 20; i++)
+            {
+                if (Foglalt[i] == false)
+                {
+                    Console.WriteLine($"{i}. hely O \nár: {HelyAra(i)}\n_____________________");
+                }
+                else
+                {
+                    Console.WriteLine($"{i}. hely X \nár: {HelyAra(i)}\n_____________________");
+                }
+            }
         }
 
         // 2. FELADAT – 25 pont
