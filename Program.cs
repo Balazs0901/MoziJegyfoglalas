@@ -122,6 +122,33 @@ namespace MoziJegyfoglalas
         private static void Lemondas()
         {
             //Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            Console.Clear();
+            Console.WriteLine("Melyik helyet szeretné lemondani (1-20)?");
+            int hely = Convert.ToInt32(Console.ReadLine());
+            if (hely > 0 && hely < 21)
+            {
+                if (Foglalt[hely - 1] == false)
+                {
+                    Console.WriteLine("A hely szabad próbáljon meg egy másik helyet");
+                    Console.ReadLine();
+                    Console.Clear();
+                    return;
+                }
+                else
+                {
+                    Console.WriteLine("Sikeres foglalás törlés!");
+                    Foglalt[hely - 1] = false;
+                    Console.ReadLine();
+                    Console.Clear();
+                    return;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Helytelen szám");
+                Console.ReadLine();
+            }
+            Console.Clear();
 
         }
 
