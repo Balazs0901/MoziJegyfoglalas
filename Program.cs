@@ -69,29 +69,60 @@ namespace MoziJegyfoglalas
         private static void HelyekKiirasa()
         {
             //Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            Console.Clear();
             for (int i = 0; i < 20; i++)
             {
                 if (Foglalt[i] == false)
                 {
-                    Console.WriteLine($"{i}. hely O \nár: {HelyAra(i)}\n_____________________");
+                    Console.WriteLine($"{i+1}. hely O \nár: {HelyAra(i+1)}\n_____________________");
                 }
                 else
                 {
-                    Console.WriteLine($"{i}. hely X \nár: {HelyAra(i)}\n_____________________");
+                    Console.WriteLine($"{i+1}. hely X \nár: {HelyAra(i+1)}\n_____________________");
                 }
             }
+            Console.ReadLine();
+            Console.Clear();
         }
 
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            //Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            Console.Clear();
+            Console.WriteLine("Hova szeretne ülni (1-20)");
+            int hely = Convert.ToInt32(Console.ReadLine());
+            if (hely > 0 && hely < 21)
+            {
+                if (Foglalt[hely-1] == true)
+                {
+                    Console.WriteLine("A hely sajnos foglalt próbáljon meg egy másik helyet");
+                    Console.ReadLine();
+                    Console.Clear();
+                    return;
+                }
+                else
+                {
+                    Console.WriteLine("Sikeres foglalás!");
+                    Foglalt[hely-1] = true;
+                    Console.ReadLine();
+                    Console.Clear();
+                    return;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Helytelen szám");
+                Console.ReadLine();
+            }
+            Console.Clear();
         }
 
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            //Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+
         }
 
         // 4. FELADAT – 25 pont
